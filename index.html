@@ -1,0 +1,1540 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Denke GROß — Persönlichkeitsentwicklung</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,400;9..144,500;9..144,600;9..144,700&family=Cormorant+Garamond:wght@300;400;500;600;700&family=Instrument+Serif:ital@0;1&family=Inter:wght@300;400;500;600;700&family=Manrope:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<script src="https://unpkg.com/react@18.3.1/umd/react.development.js" integrity="sha384-hD6/rw4ppMLGNu3tX5cjIb+uRZ7UkRJ6BPkLpg4hAu/6onKUg4lLsHAs9EBPT82L" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js" integrity="sha384-u6aeetuaXnQ38mYT8rp6sbXaQe3NL9t+IBXmnYxwkUI2Hw4bsp2Wvmx4yRQF1uAm" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js" integrity="sha384-m08KidiNqLdpJqLq95G/LEi8Qvjl/xUYll3QILypMoQ65QorJ9Lvtp2RXYGBFj1y" crossorigin="anonymous"></script>
+
+<style>
+:root {
+  --bg: #05030f;
+  --bg-deep: #0a0620;
+  --ink: #f4ecff;
+  --ink-dim: #b8a9d9;
+  --ink-mute: #7a6b9c;
+  --violet: #9d7cff;
+  --violet-bright: #b89dff;
+  --violet-glow: #6e4ee0;
+  --gold: #f0d59a;
+  --cream: #f4ecd8;
+  --hair: rgba(244, 236, 255, 0.10);
+  --hair-strong: rgba(244, 236, 255, 0.18);
+
+  --display: 'Fraunces', 'Cormorant Garamond', Georgia, serif;
+  --body: 'Manrope', 'Inter', system-ui, sans-serif;
+  --mono: 'Space Grotesk', ui-monospace, monospace;
+}
+
+* { box-sizing: border-box; }
+html, body {
+  margin: 0; padding: 0;
+  background: #000;
+  color: var(--ink);
+  font-family: var(--body);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+html { scroll-behavior: auto; }
+body { overflow-x: hidden; }
+
+/* ───────── PRELOADER ───────── */
+#preloader {
+  position: fixed; inset: 0;
+  background: #000;
+  z-index: 9999;
+  display: grid; place-items: center;
+  transition: opacity 1.2s cubic-bezier(.2,.8,.2,1);
+}
+#preloader.gone { opacity: 0; pointer-events: none; }
+.preloader-inner {
+  text-align: center;
+  display: grid; gap: 28px; justify-items: center;
+}
+.preloader-mark {
+  width: 72px; height: 72px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 50% 50%, var(--violet-bright), var(--violet-glow) 60%, transparent 75%);
+  animation: pulse 2.4s ease-in-out infinite;
+  filter: blur(.5px);
+}
+@keyframes pulse { 0%,100% { transform: scale(.9); opacity: .65;} 50% { transform: scale(1.1); opacity: 1;} }
+.preloader-text {
+  font-family: var(--mono);
+  font-size: 11px;
+  letter-spacing: 0.4em;
+  text-transform: uppercase;
+  color: var(--ink-mute);
+}
+.preloader-bar {
+  width: 220px; height: 1px; background: var(--hair);
+  position: relative; overflow: hidden;
+}
+.preloader-bar::after {
+  content: ''; position: absolute; inset: 0;
+  background: linear-gradient(90deg, transparent, var(--violet-bright), transparent);
+  width: 40%;
+  animation: sweep 1.6s ease-in-out infinite;
+}
+@keyframes sweep { 0% { transform: translateX(-100%);} 100% { transform: translateX(350%);} }
+.preloader-pct {
+  font-family: var(--mono);
+  font-size: 10px;
+  letter-spacing: 0.3em;
+  color: var(--ink-dim);
+}
+
+/* ───────── NAV ───────── */
+.nav {
+  position: fixed; top: 0; left: 0; right: 0;
+  z-index: 100;
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 22px 36px;
+  mix-blend-mode: difference;
+  color: #fff;
+}
+.nav-brand {
+  font-family: var(--display);
+  font-weight: 500;
+  font-size: 17px;
+  letter-spacing: 0.02em;
+  font-variation-settings: "opsz" 12;
+}
+.nav-brand em {
+  font-style: italic;
+  font-weight: 400;
+  font-feature-settings: "ss01" 1;
+}
+.nav-links {
+  display: flex; gap: 32px;
+  font-family: var(--mono);
+  font-size: 11px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+}
+.nav-links a {
+  color: inherit; text-decoration: none; opacity: .85;
+  transition: opacity .2s;
+}
+.nav-links a:hover { opacity: 1; }
+.nav-cta {
+  font-family: var(--mono);
+  font-size: 11px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  padding: 10px 18px;
+  border: 1px solid rgba(255,255,255,.5);
+  border-radius: 999px;
+  text-decoration: none;
+  color: inherit;
+}
+
+/* ───────── SCROLLYTELL ───────── */
+.scrollytell {
+  position: relative;
+  /* video + captions ~360vh, freeze+CTA ~80vh = total 440vh
+     ends right after CTA exits so "below" appears immediately */
+  height: 440vh;
+}
+.stage {
+  position: sticky; top: 0;
+  height: 100vh;
+  width: 100%;
+  overflow: hidden;
+  background: #000;
+}
+.stage canvas {
+  position: absolute; inset: 0;
+  width: 100%; height: 100%;
+  object-fit: cover;
+  display: block;
+}
+.stage video { display: none; }
+
+.stage-vignette {
+  position: absolute; inset: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse 80% 60% at 50% 50%, transparent 40%, rgba(0,0,0,.55) 100%),
+    linear-gradient(180deg, rgba(0,0,0,.45) 0%, transparent 22%, transparent 70%, rgba(0,0,0,.55) 100%);
+  z-index: 2;
+}
+
+/* Caption layer */
+.caption-layer {
+  position: absolute; inset: 0;
+  z-index: 3;
+  display: grid; place-items: center;
+  pointer-events: none;
+}
+.caption {
+  position: absolute;
+  width: min(900px, 86vw);
+  text-align: center;
+  opacity: 0;
+  transform: translateY(0) scale(.96);
+  filter: blur(14px);
+  transition: opacity .9s ease, transform 1.2s cubic-bezier(.2,.8,.2,1), filter 1.1s ease;
+  will-change: opacity, transform, filter;
+}
+.caption.in {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+  filter: blur(0);
+}
+.caption-kicker {
+  font-family: var(--mono);
+  font-size: 11px;
+  letter-spacing: 0.5em;
+  text-transform: uppercase;
+  color: var(--violet-bright);
+  margin-bottom: 28px;
+  display: flex; align-items: center; justify-content: center; gap: 14px;
+}
+.caption-kicker::before, .caption-kicker::after {
+  content: ''; height: 1px; width: 32px;
+  background: linear-gradient(90deg, transparent, var(--violet-bright));
+}
+.caption-kicker::after { background: linear-gradient(270deg, transparent, var(--violet-bright)); }
+.caption-headline {
+  font-family: var(--display);
+  font-weight: 300;
+  font-size: clamp(40px, 6.4vw, 96px);
+  line-height: 1.04;
+  letter-spacing: -0.025em;
+  font-variation-settings: "opsz" 144;
+  color: var(--cream);
+  text-wrap: balance;
+}
+.caption-headline em {
+  font-style: italic;
+  font-weight: 300;
+  color: var(--violet-bright);
+}
+
+/* Brand wordmark on first frame */
+.hero-brand {
+  position: absolute;
+  left: 0; right: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 4;
+  text-align: center;
+  pointer-events: none;
+  transition: opacity .8s ease, transform 1.2s cubic-bezier(.2,.8,.2,1), filter 1s ease;
+}
+.hero-brand.fade {
+  opacity: 0;
+  transform: translateY(-58%) scale(1.02);
+  filter: blur(8px);
+}
+.hero-brand .eyebrow {
+  font-family: var(--mono);
+  font-size: 11px;
+  letter-spacing: 0.5em;
+  text-transform: uppercase;
+  color: var(--violet-bright);
+  margin-bottom: 24px;
+  opacity: .9;
+}
+.hero-brand .word {
+  font-family: var(--display);
+  font-weight: 300;
+  font-size: clamp(72px, 14vw, 220px);
+  line-height: .9;
+  letter-spacing: -0.04em;
+  font-variation-settings: "opsz" 144;
+  color: var(--cream);
+}
+.hero-brand .word em {
+  font-style: italic;
+  font-weight: 300;
+  color: var(--violet-bright);
+  text-shadow: 0 0 60px rgba(157, 124, 255, .4);
+}
+.hero-brand .sub {
+  font-family: var(--display);
+  font-style: italic;
+  font-weight: 300;
+  font-size: clamp(16px, 1.4vw, 22px);
+  color: var(--ink-dim);
+  margin-top: 18px;
+  letter-spacing: 0.02em;
+}
+.hero-scroll {
+  position: absolute;
+  bottom: 36px; left: 50%;
+  transform: translateX(-50%);
+  z-index: 4;
+  font-family: var(--mono);
+  font-size: 10px;
+  letter-spacing: 0.4em;
+  text-transform: uppercase;
+  color: var(--ink-dim);
+  display: flex; flex-direction: column; align-items: center; gap: 12px;
+  opacity: .8;
+  transition: opacity .5s;
+}
+.hero-scroll.fade { opacity: 0; }
+.hero-scroll .line {
+  width: 1px; height: 48px;
+  background: linear-gradient(180deg, transparent, var(--violet-bright), transparent);
+  background-size: 100% 200%;
+  animation: scrollLine 2.2s ease-in-out infinite;
+}
+@keyframes scrollLine { 0% { background-position: 0 -100%;} 100% { background-position: 0 100%;} }
+
+/* ───────── CTA OVERLAY (frozen frame) ───────── */
+.cta-overlay {
+  position: absolute; inset: 0;
+  z-index: 5;
+  display: grid; place-items: center;
+  pointer-events: none;
+  opacity: 0;
+  transform: scale(.94);
+  filter: blur(20px);
+  transition: opacity 1s ease, transform 1.3s cubic-bezier(.2,.8,.2,1), filter 1.1s ease;
+}
+.cta-overlay.in {
+  opacity: 1; transform: scale(1); filter: blur(0);
+  pointer-events: auto;
+}
+.cta-card {
+  width: min(640px, 88vw);
+  padding: 48px 48px 44px;
+  border-radius: 28px;
+  background: linear-gradient(180deg, rgba(30, 18, 60, 0.55), rgba(15, 8, 38, 0.42));
+  backdrop-filter: blur(28px) saturate(140%);
+  -webkit-backdrop-filter: blur(28px) saturate(140%);
+  border: 1px solid rgba(184, 157, 255, 0.22);
+  box-shadow:
+    inset 0 1px 0 rgba(255,255,255,.18),
+    inset 0 -1px 0 rgba(157, 124, 255, .08),
+    0 30px 100px -20px rgba(0,0,0,.7),
+    0 0 80px -20px rgba(110, 78, 224, .35);
+  position: relative;
+  overflow: hidden;
+  /* 3D tilt setup */
+  transform-style: preserve-3d;
+  transition: transform .35s cubic-bezier(.2,.8,.2,1);
+  will-change: transform;
+}
+.cta-overlay { perspective: 1400px; }
+.cta-card-inner {
+  position: relative;
+  transform-style: preserve-3d;
+}
+.cta-card-inner > * {
+  transform: translateZ(0);
+}
+.cta-eyebrow { transform: translateZ(28px); }
+.cta-headline { transform: translateZ(48px); }
+.cta-body { transform: translateZ(22px); }
+.cta-actions { transform: translateZ(40px); }
+.cta-meta { transform: translateZ(18px); }
+.cta-glow {
+  position: absolute;
+  inset: -1px;
+  border-radius: 28px;
+  pointer-events: none;
+  background: radial-gradient(
+    400px circle at var(--mx, 50%) var(--my, 50%),
+    rgba(184, 157, 255, 0.22),
+    transparent 60%
+  );
+  opacity: 0;
+  transition: opacity .4s ease;
+  mix-blend-mode: screen;
+}
+.cta-card.tilting .cta-glow { opacity: 1; }
+.cta-card::before {
+  /* glass highlight sweep */
+  content: '';
+  position: absolute;
+  top: -50%; left: -20%;
+  width: 60%; height: 200%;
+  background: linear-gradient(115deg, transparent 30%, rgba(255,255,255,.08) 50%, transparent 70%);
+  transform: rotate(8deg);
+  pointer-events: none;
+}
+.cta-eyebrow {
+  font-family: var(--mono);
+  font-size: 10px;
+  letter-spacing: 0.5em;
+  text-transform: uppercase;
+  color: var(--violet-bright);
+  margin-bottom: 24px;
+  display: flex; align-items: center; gap: 12px;
+}
+.cta-dot {
+  width: 6px; height: 6px; border-radius: 50%;
+  background: var(--violet-bright);
+  box-shadow: 0 0 12px var(--violet-bright);
+  animation: blink 2s ease-in-out infinite;
+}
+@keyframes blink { 0%,100% { opacity: .5;} 50% { opacity: 1;} }
+.cta-headline {
+  font-family: var(--display);
+  font-weight: 300;
+  font-size: clamp(36px, 4.4vw, 56px);
+  line-height: 1.05;
+  letter-spacing: -0.025em;
+  font-variation-settings: "opsz" 144;
+  color: var(--cream);
+  margin: 0 0 20px;
+  text-wrap: balance;
+}
+.cta-headline em {
+  font-style: italic; font-weight: 300;
+  color: var(--violet-bright);
+}
+.cta-body {
+  font-size: 16px;
+  line-height: 1.6;
+  color: var(--ink-dim);
+  margin: 0 0 32px;
+  max-width: 480px;
+  text-wrap: pretty;
+}
+.cta-actions {
+  display: flex; gap: 14px; flex-wrap: wrap;
+  align-items: center;
+}
+.btn-primary {
+  font-family: var(--body);
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  padding: 16px 28px;
+  border-radius: 999px;
+  background: linear-gradient(180deg, var(--violet-bright), var(--violet-glow));
+  color: #0a0620;
+  border: none;
+  cursor: pointer;
+  text-decoration: none;
+  display: inline-flex; align-items: center; gap: 10px;
+  box-shadow:
+    inset 0 1px 0 rgba(255,255,255,.4),
+    0 12px 40px -8px rgba(157, 124, 255, .55);
+  transition: transform .2s, box-shadow .2s;
+}
+.btn-primary:hover {
+  transform: translateY(-1px);
+  box-shadow:
+    inset 0 1px 0 rgba(255,255,255,.5),
+    0 16px 50px -8px rgba(157, 124, 255, .7);
+}
+.btn-secondary {
+  font-family: var(--body);
+  font-size: 14px;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+  padding: 15px 24px;
+  border-radius: 999px;
+  background: transparent;
+  color: var(--cream);
+  border: 1px solid rgba(244, 236, 216, .25);
+  cursor: pointer;
+  text-decoration: none;
+  display: inline-flex; align-items: center; gap: 10px;
+  transition: border-color .2s, background .2s;
+}
+.btn-secondary:hover {
+  border-color: rgba(244, 236, 216, .5);
+  background: rgba(244, 236, 216, .04);
+}
+.cta-meta {
+  margin-top: 28px;
+  padding-top: 22px;
+  border-top: 1px solid var(--hair);
+  display: flex; justify-content: space-between; gap: 20px;
+  font-family: var(--mono);
+  font-size: 10px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--ink-mute);
+}
+.cta-meta-item strong {
+  display: block;
+  font-family: var(--display);
+  font-style: italic;
+  font-weight: 400;
+  font-size: 22px;
+  letter-spacing: -0.01em;
+  text-transform: none;
+  color: var(--cream);
+  margin-bottom: 4px;
+}
+
+/* Tiny stars accent */
+.stars {
+  position: absolute; inset: 0;
+  pointer-events: none;
+  z-index: 1;
+}
+.stars span {
+  position: absolute;
+  width: 2px; height: 2px;
+  background: #fff;
+  border-radius: 50%;
+  opacity: 0;
+  animation: star 4s ease-in-out infinite;
+}
+@keyframes star {
+  0%, 100% { opacity: 0; transform: scale(.8);}
+  50% { opacity: .8; transform: scale(1.2);}
+}
+
+/* ───────── BELOW THE FOLD — normal scroll ───────── */
+.below {
+  position: relative;
+  background: var(--bg);
+  z-index: 10;
+  overflow: hidden;
+}
+.below::before {
+  /* seamless transition from frozen frame */
+  content: '';
+  position: absolute; top: 0; left: 0; right: 0;
+  height: 240px;
+  background: linear-gradient(180deg, rgba(0,0,0,0), var(--bg));
+  pointer-events: none;
+  z-index: 1;
+}
+.below-stars {
+  position: absolute; inset: 0;
+  background:
+    radial-gradient(circle at 20% 30%, rgba(157, 124, 255, .12), transparent 40%),
+    radial-gradient(circle at 80% 70%, rgba(110, 78, 224, .10), transparent 45%);
+  pointer-events: none;
+  z-index: 0;
+}
+
+.section {
+  position: relative;
+  padding: 140px 36px;
+  max-width: 1280px;
+  margin: 0 auto;
+  z-index: 2;
+}
+
+.section-eyebrow {
+  font-family: var(--mono);
+  font-size: 11px;
+  letter-spacing: 0.5em;
+  text-transform: uppercase;
+  color: var(--violet-bright);
+  margin-bottom: 24px;
+  display: flex; align-items: center; gap: 14px;
+}
+.section-eyebrow::before {
+  content: ''; width: 24px; height: 1px;
+  background: var(--violet-bright);
+}
+.section-title {
+  font-family: var(--display);
+  font-weight: 300;
+  font-size: clamp(40px, 5vw, 76px);
+  line-height: 1.05;
+  letter-spacing: -0.03em;
+  font-variation-settings: "opsz" 144;
+  color: var(--cream);
+  margin: 0 0 24px;
+  max-width: 16ch;
+  text-wrap: balance;
+}
+.section-title em {
+  font-style: italic; font-weight: 300; color: var(--violet-bright);
+}
+.section-lede {
+  font-family: var(--display);
+  font-style: italic;
+  font-weight: 300;
+  font-size: clamp(18px, 1.5vw, 22px);
+  line-height: 1.5;
+  color: var(--ink-dim);
+  max-width: 56ch;
+  text-wrap: pretty;
+}
+
+/* PILLARS GRID */
+.pillars {
+  margin-top: 80px;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 20px;
+}
+@media (max-width: 1100px) { .pillars { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 640px) { .pillars { grid-template-columns: 1fr; } }
+
+.pillar {
+  position: relative;
+  padding: 36px 32px 40px;
+  border-radius: 24px;
+  background: linear-gradient(180deg, rgba(30, 18, 60, 0.45), rgba(15, 8, 38, 0.32));
+  backdrop-filter: blur(24px) saturate(140%);
+  -webkit-backdrop-filter: blur(24px) saturate(140%);
+  border: 1px solid rgba(184, 157, 255, 0.18);
+  box-shadow:
+    inset 0 1px 0 rgba(255,255,255,.14),
+    0 24px 60px -20px rgba(0,0,0,.5);
+  overflow: hidden;
+  transition: transform .5s cubic-bezier(.2,.8,.2,1), border-color .3s, box-shadow .3s;
+  opacity: 0;
+  transform: translateY(40px) scale(.96);
+  filter: blur(12px);
+}
+.pillar.in {
+  opacity: 1; transform: translateY(0) scale(1); filter: blur(0);
+  transition: opacity 1s ease, transform 1.1s cubic-bezier(.2,.8,.2,1), filter 1s ease, border-color .3s;
+}
+.pillar:hover {
+  border-color: rgba(184, 157, 255, .38);
+  box-shadow:
+    inset 0 1px 0 rgba(255,255,255,.2),
+    0 30px 80px -20px rgba(110, 78, 224, .35);
+}
+.pillar::before {
+  content: '';
+  position: absolute;
+  top: -50%; left: -30%;
+  width: 60%; height: 200%;
+  background: linear-gradient(115deg, transparent 35%, rgba(255,255,255,.06) 50%, transparent 65%);
+  transform: rotate(8deg);
+  pointer-events: none;
+}
+.pillar-num {
+  font-family: var(--display);
+  font-style: italic;
+  font-weight: 300;
+  font-size: 64px;
+  line-height: 1;
+  color: var(--violet-bright);
+  opacity: .85;
+  margin-bottom: 32px;
+  font-variation-settings: "opsz" 144;
+}
+.pillar-title {
+  font-family: var(--display);
+  font-weight: 400;
+  font-size: 24px;
+  line-height: 1.15;
+  letter-spacing: -0.015em;
+  color: var(--cream);
+  margin: 0 0 14px;
+}
+.pillar-body {
+  font-size: 14.5px;
+  line-height: 1.6;
+  color: var(--ink-dim);
+  margin: 0;
+  text-wrap: pretty;
+}
+
+/* QUOTE BLOCK */
+.quote-block {
+  margin-top: 180px;
+  text-align: center;
+  max-width: 1000px;
+  margin-left: auto; margin-right: auto;
+  padding: 0 20px;
+}
+.quote-mark {
+  font-family: var(--display);
+  font-style: italic;
+  font-size: 120px;
+  line-height: .8;
+  color: var(--violet-bright);
+  opacity: .35;
+  margin-bottom: -30px;
+}
+.quote-text {
+  font-family: var(--display);
+  font-weight: 300;
+  font-style: italic;
+  font-size: clamp(28px, 3.4vw, 48px);
+  line-height: 1.25;
+  letter-spacing: -0.02em;
+  color: var(--cream);
+  font-variation-settings: "opsz" 144;
+  text-wrap: balance;
+}
+.quote-author {
+  margin-top: 36px;
+  font-family: var(--mono);
+  font-size: 11px;
+  letter-spacing: 0.4em;
+  text-transform: uppercase;
+  color: var(--ink-mute);
+}
+
+/* PROGRAM CARD */
+.program {
+  margin-top: 180px;
+  display: grid;
+  grid-template-columns: 1.1fr 1fr;
+  gap: 64px;
+  align-items: center;
+}
+@media (max-width: 900px) { .program { grid-template-columns: 1fr; gap: 40px; } }
+
+.program-card {
+  position: relative;
+  padding: 48px 44px;
+  border-radius: 28px;
+  background: linear-gradient(180deg, rgba(40, 24, 80, 0.55), rgba(20, 10, 48, 0.42));
+  backdrop-filter: blur(28px) saturate(140%);
+  -webkit-backdrop-filter: blur(28px) saturate(140%);
+  border: 1px solid rgba(184, 157, 255, 0.22);
+  box-shadow:
+    inset 0 1px 0 rgba(255,255,255,.18),
+    0 30px 100px -20px rgba(0,0,0,.6);
+  overflow: hidden;
+}
+.program-card::before {
+  content: ''; position: absolute;
+  top: -50%; left: -20%;
+  width: 60%; height: 200%;
+  background: linear-gradient(115deg, transparent 30%, rgba(255,255,255,.07) 50%, transparent 70%);
+  transform: rotate(8deg);
+  pointer-events: none;
+}
+.program-tag {
+  font-family: var(--mono);
+  font-size: 10px;
+  letter-spacing: 0.4em;
+  text-transform: uppercase;
+  color: var(--violet-bright);
+  margin-bottom: 16px;
+}
+.program-title {
+  font-family: var(--display);
+  font-weight: 300;
+  font-size: 44px;
+  line-height: 1.05;
+  letter-spacing: -0.025em;
+  color: var(--cream);
+  margin: 0 0 12px;
+  font-variation-settings: "opsz" 144;
+}
+.program-title em { font-style: italic; color: var(--violet-bright); }
+.program-sub {
+  font-family: var(--display);
+  font-style: italic;
+  font-weight: 300;
+  font-size: 18px;
+  color: var(--ink-dim);
+  margin: 0 0 32px;
+}
+.program-list {
+  list-style: none; padding: 0; margin: 0 0 36px;
+  display: grid; gap: 14px;
+}
+.program-list li {
+  display: flex; align-items: flex-start; gap: 14px;
+  font-size: 15px;
+  line-height: 1.5;
+  color: var(--ink);
+}
+.program-list li::before {
+  content: '';
+  flex: none;
+  width: 6px; height: 6px;
+  border-radius: 50%;
+  background: var(--violet-bright);
+  box-shadow: 0 0 10px var(--violet-bright);
+  margin-top: 8px;
+}
+.program-price {
+  display: flex; align-items: baseline; gap: 10px;
+  margin-bottom: 28px;
+  padding-top: 28px;
+  border-top: 1px solid var(--hair);
+}
+.program-price .num {
+  font-family: var(--display);
+  font-weight: 300;
+  font-size: 56px;
+  line-height: 1;
+  color: var(--cream);
+  letter-spacing: -0.03em;
+  font-variation-settings: "opsz" 144;
+}
+.program-price .num em { font-style: italic; color: var(--violet-bright); }
+.program-price .per {
+  font-family: var(--mono);
+  font-size: 11px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--ink-mute);
+}
+
+.program-aside {
+  padding: 0 0 0 12px;
+}
+.program-aside h3 {
+  font-family: var(--display);
+  font-weight: 300;
+  font-style: italic;
+  font-size: 32px;
+  line-height: 1.15;
+  color: var(--cream);
+  margin: 0 0 20px;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+}
+.program-aside p {
+  font-size: 16px;
+  line-height: 1.6;
+  color: var(--ink-dim);
+  margin: 0 0 20px;
+  text-wrap: pretty;
+}
+.program-stats {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+  margin-top: 36px;
+  padding-top: 32px;
+  border-top: 1px solid var(--hair);
+}
+.program-stat .num {
+  font-family: var(--display);
+  font-weight: 300;
+  font-style: italic;
+  font-size: 40px;
+  line-height: 1;
+  color: var(--violet-bright);
+  letter-spacing: -0.02em;
+  font-variation-settings: "opsz" 144;
+}
+.program-stat .label {
+  margin-top: 8px;
+  font-family: var(--mono);
+  font-size: 10px;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  color: var(--ink-mute);
+}
+
+/* FOOTER */
+.footer {
+  position: relative;
+  border-top: 1px solid var(--hair);
+  padding: 48px 36px;
+  max-width: 1280px;
+  margin: 80px auto 0;
+  display: flex; align-items: center; justify-content: space-between;
+  gap: 24px;
+  flex-wrap: wrap;
+  z-index: 2;
+}
+.footer-brand {
+  font-family: var(--display);
+  font-weight: 500;
+  font-size: 18px;
+  color: var(--cream);
+}
+.footer-brand em { font-style: italic; color: var(--violet-bright); }
+.footer-meta {
+  font-family: var(--mono);
+  font-size: 10px;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: var(--ink-mute);
+}
+.footer-links {
+  display: flex; gap: 24px;
+  font-family: var(--mono);
+  font-size: 10px;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+}
+.footer-links a {
+  color: var(--ink-dim); text-decoration: none;
+}
+.footer-links a:hover { color: var(--cream); }
+
+/* progress bar */
+.progress {
+  position: fixed; top: 0; left: 0;
+  height: 2px; width: 0%;
+  background: linear-gradient(90deg, var(--violet-glow), var(--violet-bright));
+  z-index: 200;
+  pointer-events: none;
+  box-shadow: 0 0 12px var(--violet-bright);
+}
+
+@media (max-width: 720px) {
+  .nav { padding: 18px 22px; }
+  .nav-links { display: none; }
+  .section { padding: 100px 22px; }
+  .pillar { padding: 28px 24px 32px; }
+  .pillar-num { font-size: 48px; margin-bottom: 24px; }
+  .program-card { padding: 32px 28px; }
+  .program-title { font-size: 36px; }
+  .cta-card { padding: 36px 28px 32px; border-radius: 24px; }
+  .cta-meta { flex-direction: column; gap: 16px; }
+  .footer { flex-direction: column; align-items: flex-start; }
+}
+</style>
+</head>
+<body>
+
+<!-- PRELOADER -->
+<div id="preloader">
+  <div class="preloader-inner">
+    <div class="preloader-mark"></div>
+    <div class="preloader-text">Reise wird geladen</div>
+    <div class="preloader-bar"></div>
+    <div class="preloader-pct" id="preloader-pct">0%</div>
+  </div>
+</div>
+
+<div class="progress" id="progress"></div>
+
+<!-- NAV -->
+<nav class="nav">
+  <div class="nav-brand">Denke <em>GROß</em></div>
+  <div class="nav-links">
+    <a href="#manifest">Manifest</a>
+    <a href="#programm">Programm</a>
+    <a href="#stimmen">Stimmen</a>
+  </div>
+  <a href="#cta" class="nav-cta">Starten</a>
+</nav>
+
+<!-- SCROLLYTELL -->
+<section class="scrollytell" id="scrollytell">
+  <div class="stage" id="stage">
+    <canvas id="canvas"></canvas>
+    <video id="video" muted playsinline preload="auto" crossorigin="anonymous"></video>
+
+    <div class="stars" id="stars"></div>
+    <div class="stage-vignette"></div>
+
+    <!-- Hero brand on first frames -->
+    <div class="hero-brand" id="hero-brand">
+      <div class="eyebrow">Persönlichkeitsentwicklung · seit 2019</div>
+      <div class="word">Denke <em>GROß</em></div>
+      <div class="sub">Werde, wer du sein willst.</div>
+    </div>
+    <div class="hero-scroll" id="hero-scroll">
+      <span>Scrollen, um zu starten</span>
+      <div class="line"></div>
+    </div>
+
+    <!-- 4 caption beats -->
+    <div class="caption-layer">
+      <div class="caption" data-cap="0">
+        <div class="caption-kicker">Kapitel 01 · Erkenne</div>
+        <h2 class="caption-headline">Du bist nicht <em>klein</em>.<br/>Dein Denken war es.</h2>
+      </div>
+      <div class="caption" data-cap="1">
+        <div class="caption-kicker">Kapitel 02 · Entscheide</div>
+        <h2 class="caption-headline">Zwischen <em>wer du bist</em><br/>und wer du sein willst,<br/>liegt nur eine Entscheidung.</h2>
+      </div>
+      <div class="caption" data-cap="2">
+        <div class="caption-kicker">Kapitel 03 · Erweitere</div>
+        <h2 class="caption-headline">Dein Universum ist <em>so groß</em><br/>wie deine Vorstellung davon.</h2>
+      </div>
+      <div class="caption" data-cap="3">
+        <div class="caption-kicker">Kapitel 04 · Erschaffe</div>
+        <h2 class="caption-headline">Beginne heute.<br/>Werde, wer du <em>sein willst.</em></h2>
+      </div>
+    </div>
+
+    <!-- CTA overlay on frozen frame -->
+    <div class="cta-overlay" id="cta-overlay">
+      <div class="cta-card" id="cta">
+        <div class="cta-glow"></div>
+        <div class="cta-card-inner">
+          <div class="cta-eyebrow"><span class="cta-dot"></span> Plätze begrenzt · Kohorte 09</div>
+          <h3 class="cta-headline">Starte deine <em>Reise</em><br/>in 30 Tagen.</h3>
+          <p class="cta-body">
+            Ein begleitetes Programm für Menschen, die nicht länger warten wollen.
+            Tägliche Impulse, wöchentliche Calls, eine Community, die dich trägt.
+          </p>
+          <div class="cta-actions">
+            <a href="#programm" class="btn-primary">
+              Platz sichern
+              <span style="font-family: var(--display); font-style: italic;">→</span>
+            </a>
+            <a href="#manifest" class="btn-secondary">Mehr erfahren</a>
+          </div>
+          <div class="cta-meta">
+            <div class="cta-meta-item">
+              <strong>30</strong>
+              Tage Reise
+            </div>
+            <div class="cta-meta-item">
+              <strong>1.200+</strong>
+              Teilnehmende
+            </div>
+            <div class="cta-meta-item">
+              <strong>4.9 ★</strong>
+              Bewertung
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ───────── BELOW THE FOLD ───────── -->
+<main class="below">
+  <div class="below-stars"></div>
+
+  <section class="section" id="manifest">
+    <div class="section-eyebrow">Manifest · Vier Säulen</div>
+    <h2 class="section-title">Vier Kräfte, die <em>alles verändern.</em></h2>
+    <p class="section-lede">
+      Persönlichkeitsentwicklung ist keine Sammlung von Tipps. Sie ist ein System aus
+      Klarheit, Mut, Disziplin und Vision — und dieses Programm baut sie in dir auf. 
+    </p>
+
+    <div class="pillars" id="pillars">
+      <div class="pillar reveal">
+        <div class="pillar-num">01</div>
+        <h3 class="pillar-title">Klarheit</h3>
+        <p class="pillar-body">
+          Du erkennst, was wirklich deins ist — und was du nur übernommen hast.
+          Schluss mit fremden Stimmen, Anfang deiner eigenen.
+        </p>
+      </div>
+      <div class="pillar reveal">
+        <div class="pillar-num">02</div>
+        <h3 class="pillar-title">Mut</h3>
+        <p class="pillar-body">
+          Du lernst, dich zu zeigen, bevor du dich bereit fühlst. Denn Bereitschaft
+          ist eine Folge des Handelns, nie seine Bedingung.
+        </p>
+      </div>
+      <div class="pillar reveal">
+        <div class="pillar-num">03</div>
+        <h3 class="pillar-title">Disziplin</h3>
+        <p class="pillar-body">
+          Kleine Versprechen, jeden Tag gehalten. Du baust dir ein Selbst, dem du
+          vertrauen kannst — eines, das liefert.
+        </p>
+      </div>
+      <div class="pillar reveal">
+        <div class="pillar-num">04</div>
+        <h3 class="pillar-title">Vision</h3>
+        <p class="pillar-body">
+          Du denkst nicht mehr in Wochen, sondern in Jahrzehnten. Dein Leben wird
+          ein Werk, kein Zufall.
+        </p>
+      </div>
+    </div>
+
+    <div class="quote-block reveal">
+      <div class="quote-mark">"</div>
+      <p class="quote-text">
+        Wir werden nicht durch das, was wir wissen — sondern durch das,
+        wozu wir uns <em>entscheiden</em>, jeden einzelnen Tag.
+      </p>
+      <div class="quote-author">— Aus dem Manifest, Kapitel III</div>
+    </div>
+  </section>
+
+  <section class="section" id="programm">
+    <div class="section-eyebrow">Das Programm · 30 Tage</div>
+    <h2 class="section-title">Eine Reise, die <em>bleibt.</em></h2>
+
+    <div class="program">
+      <div class="program-card reveal">
+        <div class="program-tag">Kohorte 09 · Start 12. Mai</div>
+        <h3 class="program-title">Denke <em>GROß</em><br/>Intensiv</h3>
+        <p class="program-sub">30 Tage begleitete Persönlichkeitsentwicklung</p>
+        <ul class="program-list">
+          <li>Tägliche Audio-Impulse (10 Min) — direkt aufs Handy</li>
+          <li>Wöchentlicher Live-Call mit der Kohorte</li>
+          <li>Persönliches Reflexions-Journal als Print-Set</li>
+          <li>Privater Community-Raum auf Lebenszeit</li>
+          <li>1:1-Onboarding-Gespräch (45 Min)</li>
+        </ul>
+        <div class="program-price">
+          <span class="num"><em>€</em>349</span>
+          <span class="per">einmalig · oder 3× €119</span>
+        </div>
+        <a href="#cta" class="btn-primary" style="width: 100%; justify-content: center;">
+          Jetzt Platz sichern
+          <span style="font-family: var(--display); font-style: italic;">→</span>
+        </a>
+      </div>
+
+      <div class="program-aside reveal">
+        <h3>Du brauchst keinen weiteren Kurs.<br/>Du brauchst eine Entscheidung — und einen Raum, der sie hält.</h3>
+        <p>
+          Wir kombinieren das Beste aus moderner Psychologie, Stoizismus und 6 Jahren
+          Praxis mit über 1.200 Teilnehmenden. Kein Hustle. Keine Magic Bullets.
+          Sondern ein klarer, ruhiger Weg — Tag für Tag.
+        </p>
+        <p>
+          Am Ende der 30 Tage stehst du nicht als jemand Neues da. Sondern als jemand,
+          den du immer schon kanntest, aber lange nicht gewagt hast zu sein.
+        </p>
+        <div class="program-stats">
+          <div class="program-stat">
+            <div class="num">1.200+</div>
+            <div class="label">Teilnehmende</div>
+          </div>
+          <div class="program-stat">
+            <div class="num">94%</div>
+            <div class="label">Abschlussquote</div>
+          </div>
+          <div class="program-stat">
+            <div class="num">4.9★</div>
+            <div class="label">Ø Bewertung</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="stimmen">
+    <div class="section-eyebrow">Stimmen · Aus Kohorte 07 & 08</div>
+    <h2 class="section-title">Was Menschen <em>danach</em> sagen.</h2>
+
+    <div class="pillars" style="margin-top: 64px; grid-template-columns: repeat(3, 1fr);">
+      <div class="pillar reveal" style="padding: 36px 32px;">
+        <div class="pillar-num" style="font-size: 40px; margin-bottom: 20px;">"</div>
+        <p class="pillar-body" style="font-family: var(--display); font-style: italic; font-size: 17px; line-height: 1.5; color: var(--cream); margin-bottom: 24px;">
+          Ich dachte, ich brauche mehr Motivation. In Wahrheit brauchte ich Klarheit.
+          Diese 30 Tage haben mir das gegeben — ruhig, ohne Druck.
+        </p>
+        <div style="font-family: var(--mono); font-size: 10px; letter-spacing: 0.3em; text-transform: uppercase; color: var(--ink-mute);">
+          Lena R. · Hamburg
+        </div>
+      </div>
+      <div class="pillar reveal" style="padding: 36px 32px;">
+        <div class="pillar-num" style="font-size: 40px; margin-bottom: 20px;">"</div>
+        <p class="pillar-body" style="font-family: var(--display); font-style: italic; font-size: 17px; line-height: 1.5; color: var(--cream); margin-bottom: 24px;">
+          Zum ersten Mal spüre ich, dass ich mein Leben führe — und nicht es mich.
+          Das war mehr wert als jedes Coaching, das ich vorher hatte.
+        </p>
+        <div style="font-family: var(--mono); font-size: 10px; letter-spacing: 0.3em; text-transform: uppercase; color: var(--ink-mute);">
+          Marco S. · Wien
+        </div>
+      </div>
+      <div class="pillar reveal" style="padding: 36px 32px;">
+        <div class="pillar-num" style="font-size: 40px; margin-bottom: 20px;">"</div>
+        <p class="pillar-body" style="font-family: var(--display); font-style: italic; font-size: 17px; line-height: 1.5; color: var(--cream); margin-bottom: 24px;">
+          Die täglichen Impulse waren wie ein Anker im Sturm. Und die Community
+          ist das, was bleibt — über die 30 Tage hinaus.
+        </p>
+        <div style="font-family: var(--mono); font-size: 10px; letter-spacing: 0.3em; text-transform: uppercase; color: var(--ink-mute);">
+          Anna K. · Zürich
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div class="footer-brand">Denke <em>GROß</em></div>
+    <div class="footer-links">
+      <a href="#">Impressum</a>
+      <a href="#">Datenschutz</a>
+      <a href="#">Kontakt</a>
+    </div>
+    <div class="footer-meta">© 2026 · Made with intention</div>
+  </footer>
+</main>
+
+<!-- ───────── SCROLL ENGINE ───────── -->
+<script>
+(function () {
+  const VIDEO_URL = 'galaxy.mp4';
+  const FPS = 30;
+  const FRAME_TIME = 1 / FPS;
+
+  const video = document.getElementById('video');
+  const canvas = document.getElementById('canvas');
+  const ctx = canvas.getContext('2d');
+  const stage = document.getElementById('stage');
+  const scrolly = document.getElementById('scrollytell');
+  const progressEl = document.getElementById('progress');
+  const heroBrand = document.getElementById('hero-brand');
+  const heroScroll = document.getElementById('hero-scroll');
+  const ctaOverlay = document.getElementById('cta-overlay');
+  const captions = document.querySelectorAll('.caption');
+  const preloader = document.getElementById('preloader');
+  const preloaderPct = document.getElementById('preloader-pct');
+
+  // Stars
+  const starsEl = document.getElementById('stars');
+  for (let i = 0; i < 60; i++) {
+    const s = document.createElement('span');
+    s.style.left = Math.random() * 100 + '%';
+    s.style.top = Math.random() * 100 + '%';
+    s.style.animationDelay = (Math.random() * 4) + 's';
+    s.style.opacity = Math.random() * .8;
+    starsEl.appendChild(s);
+  }
+
+  // Resize canvas
+  function resizeCanvas() {
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    canvas.width = stage.clientWidth * dpr;
+    canvas.height = stage.clientHeight * dpr;
+    canvas.style.width = stage.clientWidth + 'px';
+    canvas.style.height = stage.clientHeight + 'px';
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    drawFrame();
+  }
+  window.addEventListener('resize', resizeCanvas);
+
+  // Draw current video frame to canvas with object-fit: cover
+  function drawFrame() {
+    if (!video.videoWidth || !video.videoHeight) return;
+    const cw = stage.clientWidth, ch = stage.clientHeight;
+    const vw = video.videoWidth, vh = video.videoHeight;
+    const scale = Math.max(cw / vw, ch / vh);
+    const dw = vw * scale, dh = vh * scale;
+    const dx = (cw - dw) / 2, dy = (ch - dh) / 2;
+    ctx.fillStyle = '#000';
+    ctx.fillRect(0, 0, cw, ch);
+    try { ctx.drawImage(video, dx, dy, dw, dh); } catch (e) {}
+  }
+
+  // ── BLOB LOADING ──
+  let videoReady = false;
+  let videoDuration = 0;
+
+  function setPct(p) {
+    preloaderPct.textContent = Math.round(p) + '%';
+  }
+
+  function loadVideo() {
+    return new Promise((resolve, reject) => {
+      const xhr = new XMLHttpRequest();
+      xhr.open('GET', VIDEO_URL, true);
+      xhr.responseType = 'blob';
+      xhr.onprogress = (e) => {
+        if (e.lengthComputable) setPct((e.loaded / e.total) * 90);
+      };
+      xhr.onload = () => {
+        if (xhr.status >= 200 && xhr.status < 300) {
+          const blob = xhr.response;
+          video.src = URL.createObjectURL(blob);
+          video.load();
+          setPct(95);
+          resolve();
+        } else reject(new Error('xhr ' + xhr.status));
+      };
+      xhr.onerror = () => reject(new Error('xhr error'));
+      xhr.send();
+    });
+  }
+
+  function waitForMeta() {
+    return new Promise((resolve) => {
+      if (video.readyState >= 1 && video.duration) return resolve();
+      video.addEventListener('loadedmetadata', () => resolve(), { once: true });
+    });
+  }
+
+  function waitForFirstFrame() {
+    return new Promise((resolve) => {
+      if ('requestVideoFrameCallback' in HTMLVideoElement.prototype) {
+        video.requestVideoFrameCallback(() => resolve());
+        // Try to nudge first frame
+        try { video.currentTime = 0.001; } catch (e) {}
+      } else {
+        video.addEventListener('seeked', () => resolve(), { once: true });
+        try { video.currentTime = 0.001; } catch (e) {}
+      }
+      // Safety
+      setTimeout(resolve, 2000);
+    });
+  }
+
+  // ── FRAME-QUANTIZED SEEKING ──
+  let displayedTime = 0;
+  let lastSeekTime = -1;
+  let seekInFlight = false;
+  let lastTargetChange = performance.now();
+  let rafId = null;
+  let needsLoop = false;
+
+  video.addEventListener('seeking', () => { seekInFlight = true; });
+  video.addEventListener('seeked', () => {
+    seekInFlight = false;
+    drawFrame();
+  });
+
+  if ('requestVideoFrameCallback' in HTMLVideoElement.prototype) {
+    const onFrame = () => {
+      drawFrame();
+      video.requestVideoFrameCallback(onFrame);
+    };
+    video.requestVideoFrameCallback(onFrame);
+  }
+
+  // Scroll progress
+  function getScrollProgress() {
+    const rect = scrolly.getBoundingClientRect();
+    const total = scrolly.offsetHeight - window.innerHeight;
+    const scrolled = -rect.top;
+    return Math.max(0, Math.min(1, scrolled / total));
+  }
+
+  // Map scroll → video timeline
+  // Video plays through first ~73% of the (440vh) scrollytell — leaves ~27% for CTA
+  const VIDEO_END_AT = 0.73;
+
+  function tick() {
+    rafId = null;
+    const p = getScrollProgress();
+    const videoP = Math.min(1, p / VIDEO_END_AT);
+    const target = videoP * (videoDuration - 1e-3);
+
+    // Ease
+    const prevDisplayed = displayedTime;
+    displayedTime += (target - displayedTime) * 0.30;
+
+    // Snap to frame grid
+    const snapped = Math.round(displayedTime / FRAME_TIME) * FRAME_TIME;
+    const diff = Math.abs(target - displayedTime);
+
+    if (Math.abs(snapped - lastSeekTime) >= FRAME_TIME * 0.5 && !seekInFlight) {
+      try {
+        video.currentTime = Math.max(0, Math.min(videoDuration - 1e-3, snapped));
+        lastSeekTime = snapped;
+      } catch (e) {}
+    }
+
+    // Idle stop: if target hasn't changed for >250ms and we're close, snap exact
+    if (Math.abs(target - prevDisplayed) > 1e-4) lastTargetChange = performance.now();
+    const idleMs = performance.now() - lastTargetChange;
+
+    if (idleMs > 250 && diff < 0.003) {
+      // Snap exactly and stop loop
+      const exact = Math.round(target / FRAME_TIME) * FRAME_TIME;
+      if (Math.abs(exact - lastSeekTime) >= FRAME_TIME * 0.5 && !seekInFlight) {
+        try {
+          video.currentTime = Math.max(0, Math.min(videoDuration - 1e-3, exact));
+          lastSeekTime = exact;
+        } catch (e) {}
+      }
+      displayedTime = target;
+      needsLoop = false;
+    } else {
+      needsLoop = true;
+      rafId = requestAnimationFrame(tick);
+    }
+  }
+
+  function ensureLoop() {
+    if (rafId == null) {
+      rafId = requestAnimationFrame(tick);
+    }
+  }
+
+  // ── CONTENT REVEALS based on scroll ──
+  function updateContent() {
+    const p = getScrollProgress();
+
+    // progress bar (entire page)
+    const fullDoc = document.documentElement.scrollTop / (document.documentElement.scrollHeight - window.innerHeight);
+    progressEl.style.width = (fullDoc * 100) + '%';
+
+    // Hero brand: visible 0 → ~0.07, fade out by 0.10
+    if (p > 0.07) heroBrand.classList.add('fade');
+    else heroBrand.classList.remove('fade');
+    if (p > 0.04) heroScroll.classList.add('fade');
+    else heroScroll.classList.remove('fade');
+
+    // Captions: spread between p=0.10 and p=0.72 (during video phase, lots of room per beat)
+    const capCount = captions.length;
+    const capStart = 0.10;
+    const capEnd = 0.72;
+    const slot = (capEnd - capStart) / capCount;
+    captions.forEach((cap, i) => {
+      const start = capStart + slot * i + slot * 0.12;
+      const end   = capStart + slot * (i + 1) - slot * 0.06;
+      const visible = p >= start && p <= end;
+      cap.classList.toggle('in', visible);
+    });
+
+    // CTA overlay: enters right at freeze (~0.76) and exits at ~0.97, just before
+    // the scrollytell ends and "below" content takes over. No long dead frame.
+    const ctaIn = p > 0.76 && p < 0.97;
+    ctaOverlay.classList.toggle('in', ctaIn);
+  }
+
+  // IntersectionObserver for reveals below the fold
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach((entry) => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('in');
+        io.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.18, rootMargin: '0px 0px -10% 0px' });
+  document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+
+  // Scroll handler
+  let scrollTicking = false;
+  function onScroll() {
+    if (!scrollTicking) {
+      scrollTicking = true;
+      requestAnimationFrame(() => {
+        scrollTicking = false;
+        updateContent();
+        if (videoReady) {
+          lastTargetChange = performance.now();
+          ensureLoop();
+        }
+      });
+    }
+  }
+  window.addEventListener('scroll', onScroll, { passive: true });
+
+  // Boot
+  (async () => {
+    try {
+      await loadVideo();
+      await waitForMeta();
+      videoDuration = video.duration;
+      resizeCanvas();
+      await waitForFirstFrame();
+      drawFrame();
+      videoReady = true;
+      setPct(100);
+      setTimeout(() => {
+        preloader.classList.add('gone');
+        setTimeout(() => preloader.remove(), 1300);
+      }, 280);
+      updateContent();
+    } catch (e) {
+      console.error('Video load failed', e);
+      preloader.classList.add('gone');
+    }
+  })();
+
+  // ── CTA 3D tilt ──
+  // Tracks pointer over the whole stage (so the user doesn't have to be exactly
+  // on the card) and tilts the card in 3D while it stays in place.
+  (function setupTilt() {
+    const card = document.getElementById('cta');
+    if (!card) return;
+    const MAX_TILT = 10; // degrees
+    const LIFT = 6;      // px translateZ-equivalent via translateY for shadow drama
+    let raf = null;
+    let targetRX = 0, targetRY = 0, targetMX = 50, targetMY = 50;
+    let curRX = 0, curRY = 0, curMX = 50, curMY = 50;
+    let active = false;
+
+    function loop() {
+      curRX += (targetRX - curRX) * 0.12;
+      curRY += (targetRY - curRY) * 0.12;
+      curMX += (targetMX - curMX) * 0.18;
+      curMY += (targetMY - curMY) * 0.18;
+      card.style.transform = `rotateX(${curRX.toFixed(2)}deg) rotateY(${curRY.toFixed(2)}deg) translateZ(0)`;
+      card.style.setProperty('--mx', curMX + '%');
+      card.style.setProperty('--my', curMY + '%');
+      if (Math.abs(curRX - targetRX) > 0.05 || Math.abs(curRY - targetRY) > 0.05 ||
+          Math.abs(curMX - targetMX) > 0.3 || Math.abs(curMY - targetMY) > 0.3) {
+        raf = requestAnimationFrame(loop);
+      } else {
+        raf = null;
+        if (!active) card.classList.remove('tilting');
+      }
+    }
+    function ensure() { if (raf == null) raf = requestAnimationFrame(loop); }
+
+    stage.addEventListener('pointermove', (e) => {
+      // Only tilt while CTA is visible
+      if (!ctaOverlay.classList.contains('in')) return;
+      const rect = card.getBoundingClientRect();
+      const cx = rect.left + rect.width / 2;
+      const cy = rect.top + rect.height / 2;
+      // distance from card center, normalized by viewport
+      const dx = (e.clientX - cx) / (window.innerWidth / 2);
+      const dy = (e.clientY - cy) / (window.innerHeight / 2);
+      targetRY = Math.max(-1, Math.min(1, dx)) * MAX_TILT;
+      targetRX = -Math.max(-1, Math.min(1, dy)) * MAX_TILT;
+      // local glow position
+      targetMX = ((e.clientX - rect.left) / rect.width) * 100;
+      targetMY = ((e.clientY - rect.top) / rect.height) * 100;
+      active = true;
+      card.classList.add('tilting');
+      ensure();
+    });
+    stage.addEventListener('pointerleave', () => {
+      active = false;
+      targetRX = 0; targetRY = 0; targetMX = 50; targetMY = 50;
+      ensure();
+    });
+  })();
+
+  // Initial state
+  updateContent();
+})();
+</script>
+
+<!-- TWEAKS -->
+<script type="text/babel" src="tweaks-panel.jsx"></script>
+<script type="text/babel" data-presets="env,react">
+const TWEAK_DEFAULTS = /*EDITMODE-BEGIN*/{
+  "displayFont": "Instrument Serif",
+  "bodyFont": "Space Grotesk",
+  "monoFont": "Inter"
+}/*EDITMODE-END*/;
+
+const DISPLAY_FONTS = ["Fraunces", "Cormorant Garamond", "Instrument Serif"];
+const BODY_FONTS = ["Manrope", "Inter", "Space Grotesk"];
+const MONO_FONTS = ["Space Grotesk", "Inter", "Manrope"];
+
+function applyFonts(t) {
+  document.documentElement.style.setProperty('--display', `'${t.displayFont}', Georgia, serif`);
+  document.documentElement.style.setProperty('--body', `'${t.bodyFont}', system-ui, sans-serif`);
+  document.documentElement.style.setProperty('--mono', `'${t.monoFont}', ui-monospace, monospace`);
+}
+
+function App() {
+  const [tweaks, setTweak] = useTweaks(TWEAK_DEFAULTS);
+  React.useEffect(() => { applyFonts(tweaks); }, [tweaks]);
+
+  return (
+    <TweaksPanel title="Tweaks">
+      <TweakSection title="Typography" subtitle="Swap font families across the page.">
+        <TweakSelect
+          label="Display (headlines)"
+          value={tweaks.displayFont}
+          onChange={(v) => setTweak('displayFont', v)}
+          options={DISPLAY_FONTS}
+        />
+        <TweakSelect
+          label="Body (paragraphs)"
+          value={tweaks.bodyFont}
+          onChange={(v) => setTweak('bodyFont', v)}
+          options={BODY_FONTS}
+        />
+        <TweakSelect
+          label="Mono (kickers)"
+          value={tweaks.monoFont}
+          onChange={(v) => setTweak('monoFont', v)}
+          options={MONO_FONTS}
+        />
+      </TweakSection>
+    </TweaksPanel>
+  );
+}
+
+const root = document.createElement('div');
+document.body.appendChild(root);
+ReactDOM.createRoot(root).render(<App />);
+</script>
+
+</body>
+</html>
